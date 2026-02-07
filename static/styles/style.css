@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background-color: #000;
+  color: rgba(255, 255, 255, 0.85);
+  overflow-x: hidden;
+}
+
+.parallax-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background-image: url('../images/parallax_overlay.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+  opacity: 0.15;
+  z-index: -1;
+}
+
+.dashboard {
+  padding: 2rem;
+  z-index: 1;
+}
+
+h1, h2 {
+  color: #ff7f11; /* Hunter Orange */
+  text-shadow: 0 0 10px #ff7f11;
+}
+
+#flag-list li {
+  background-color: rgba(48, 25, 52, 0.6); /* Dark Purple */
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-left: 4px solid #228b22; /* Forest Green */
+}
+
+#charts canvas {
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid #556b2f; /* Dark Olive */
+}
+
+#doctrine-json {
+  background-color: rgba(75, 0, 130, 0.3); /* Violet */
+  padding: 1rem;
+  border: 1px solid #ff7f11;
+  overflow-x: auto;
+}

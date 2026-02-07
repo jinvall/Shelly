@@ -1,0 +1,66 @@
+<!-- static/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shelly Surveillance Dashboard</title>
+  <link rel="stylesheet" href="/static/styles/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Shelly Surveillance Dashboard</h1>
+    <p>Real-time vigilance, emotional narration, and sovereign awareness</p>
+  </header>
+<!-- Harvey Field Weather Panel -->
+<div id="weatherPanel" class="panel">
+  <h3>Harvey Field (S43) Weather</h3>
+  <p><strong>METAR:</strong> <span id="weatherMetar">[loading]</span></p>
+  <p><strong>Emotion:</strong> <span id="weatherEmotion">[loading]</span></p>
+  <p><small>Last Updated: <span id="weatherUpdated">[loading]</span></small></p>
+</div>
+
+  <section id="top-zone">
+    <h2>Top Zone View</h2>
+    <img id="top-zone-img" src="/static/top_view.jpg" alt="Top zone snapshot" />
+  </section>
+
+  <section id="sensor-panel">
+    <h2>Sensor Data</h2>
+    <p id="accel">Accel: [waiting]</p>
+    <p id="gyro">Gyro: [waiting]</p>
+    <p id="rms">RMS: [waiting]</p>
+    <p id="db">dB: [waiting]</p>
+  </section>
+
+  <section id="signal-graph">
+    <h2>Signal Intensity</h2>
+    <canvas id="rmsChart" width="600" height="200"></canvas>
+    <canvas id="dbChart" width="600" height="200"></canvas>
+  </section>
+
+  <section id="anomaly-chart">
+    <h2>Anomaly Confidence</h2>
+    <canvas id="anomalyChart" width="600" height="300"></canvas>
+  </section>
+
+  <section id="flag-feed">
+    <h2>Recent Flags</h2>
+    <ul id="flag-list"></ul>
+  </section>
+
+  <section id="doctrine-viewer">
+    <h2>Doctrine</h2>
+    <pre id="doctrine-json">Loading doctrine...</pre>
+  </section>
+
+  <!-- Modal container for thumbnail expansion -->
+  <div id="thumb-modal" style="display:none; position:fixed; top:10%; left:10%; width:80%; height:80%; background:#fff; border:2px solid #333; overflow:auto; z-index:1000;">
+    <button onclick="document.getElementById('thumb-modal').style.display='none'" style="float:right;">Close</button>
+    <div id="thumb-content" style="padding:20px;"></div>
+  </div>
+</body>
+</html>
+
